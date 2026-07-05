@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivitasAI - Languages</title>
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+  <header>
+    <div class="navbar">
+      <img src="logo.png" alt="CivitasAI Logo" class="logo">
+      <h1>CivitasAI</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="languages.html">Languages</a>
+        <a href="#">Login/Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <section style="padding:3rem 5%; max-width: 900px; margin: 0 auto;">
+    <h2 style="color:#1E3A8A; font-size:2rem; margin-bottom: 1rem;">Choose Language</h2>
+    <p style="margin-bottom: 1rem;">Switch interface language (demo only).</p>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="lang-btn" data-lang="en" style="background:#1E3A8A;color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;">English</button>
+      <button class="lang-btn" data-lang="te" style="background:#10B981;color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;">Telugu</button>
+      <button class="lang-btn" data-lang="hi" style="background:#F59E0B;color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;">Hindi</button>
+    </div>
+
+    <div id="lang-preview" style="margin-top:1.5rem; background:#fff; padding:1rem; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);"></div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 CivitasAI. All Rights Reserved.</p>
+  </footer>
+
+  <button class="chatbot-toggle" aria-label="Open chatbot">💬</button>
+  <div class="chatbot-container" id="chatbot">
+    <div class="chatbot-header">
+      <span>CivitasAI Assistant</span>
+      <button id="chatbot-close" style="background: transparent; color: #fff; border: none; font-size: 18px; cursor: pointer;">×</button>
+    </div>
+    <div class="chatbot-messages" id="chatbot-messages">
+      <div class="chatbot-message bot"><div class="bubble">Choose your preferred language.</div></div>
+    </div>
+    <div class="chatbot-input">
+      <input id="chatbot-input" type="text" placeholder="Type your question..." />
+      <button id="chatbot-send">Send</button>
+    </div>
+  </div>
+
+  <script src="chatbot.js"></script>
+  <script>
+    (function(){
+      var preview = document.getElementById('lang-preview');
+      var text = {
+        en: {
+          title: 'Welcome to CivitasAI',
+          p: 'Upload documents to get clear summaries and red flags.'
+        },
+        te: {
+          title: 'CivitasAI కు స్వాగతం',
+          p: 'నిర్దిష్ట సరళ రూపంలో డాక్యుమెంట్ల సారాంశాలు పొందండి.'
+        },
+        hi: {
+          title: 'CivitasAI में आपका स्वागत है',
+          p: 'दस्तावेज़ अपलोड करें और स्पष्ट सारांश व चेतावनियाँ पाएं.'
+        }
+      };
+
+      function render(lang){
+        var t = text[lang] || text.en;
+        preview.innerHTML = '<h3>' + t.title + '</h3><p>' + t.p + '</p>';
+        localStorage.setItem('civitas_lang', lang);
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){ render(btn.getAttribute('data-lang')); });
+      });
+
+      render(localStorage.getItem('civitas_lang') || 'en');
+    })();
+  </script>
+
+</body>
+</html>
+
+

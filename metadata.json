@@ -1,0 +1,6 @@
+{
+  "name": "CivitasAI",
+  "description": "A responsive full-stack platform helping Indian citizens easily understand complex banking, insurance, tax, and government documents in simple language (Hindi, Telugu, and English) with voice input and output.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

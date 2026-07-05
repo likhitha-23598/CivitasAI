@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivitasAI - Upload</title>
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+  <header>
+    <div class="navbar">
+      <img src="logo.png" alt="CivitasAI Logo" class="logo">
+      <h1>CivitasAI</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="#">Login/Register</a>
+        <span style="margin-left:10px;">
+          <button data-set-lang="en" style="background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;padding:4px 8px;border-radius:6px;cursor:pointer;">EN</button>
+          <button data-set-lang="te" style="background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;padding:4px 8px;border-radius:6px;cursor:pointer;">TE</button>
+          <button data-set-lang="hi" style="background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;padding:4px 8px;border-radius:6px;cursor:pointer;">HI</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <section class="upload-section">
+    <h2>Upload Documents</h2>
+    <p>Select a category to get a concise, fixed-format analysis.</p>
+
+    <div class="upload-buttons">
+      <button data-category="single">Single Documents</button>
+      <button data-category="government">Government Documents</button>
+      <button data-category="comparison">Comparison (Two Documents)</button>
+    </div>
+
+    <div class="upload-input" id="upload-area">
+      <input id="file-input" type="file" multiple accept=".pdf,.doc,.docx,.png,.jpg,.jpeg">
+      <p style="margin-top:8px;color:#6b7280;">Drag & drop files here or click to select. Images supported.</p>
+    </div>
+
+    <div id="comparison-area" style="display:none; margin-top: 1.5rem;">
+      <input id="file-a" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg">
+      <span style="margin:0 8px;">vs</span>
+      <input id="file-b" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg">
+      <div style="margin-top: 12px;">
+        <button id="compare-btn" style="background: var(--accent); color:#fff; border:none; padding:10px 14px; border-radius:8px; cursor:pointer;">Compare</button>
+      </div>
+    </div>
+
+    <div id="result" style="margin-top:2rem; text-align:left; max-width:800px; margin-left:auto; margin-right:auto;"></div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 CivitasAI. All Rights Reserved.</p>
+  </footer>
+
+  <button class="chatbot-toggle" aria-label="Open chatbot">💬</button>
+  <div class="chatbot-container" id="chatbot">
+    <div class="chatbot-header">
+      <span>CivitasAI Assistant</span>
+      <button id="chatbot-close" style="background: transparent; color: #fff; border: none; font-size: 18px; cursor: pointer;">×</button>
+    </div>
+    <div class="chatbot-messages" id="chatbot-messages">
+      <div class="chatbot-message bot"><div class="bubble">Need help choosing a category? Ask me.</div></div>
+    </div>
+    <div class="chatbot-input">
+      <input id="chatbot-input" type="text" placeholder="Type your question..." />
+      <button id="chatbot-send">Send</button>
+    </div>
+  </div>
+
+  <script src="chatbot.js"></script>
+  <script>
+    (function(){
+      var categoryButtons = document.querySelectorAll('.upload-buttons button');
+      var uploadArea = document.getElementById('upload-area');
+      var comparisonArea = document.getElementById('comparison-area');
+      var result = document.getElementById('result');
+
+      var activeCategory = 'single';
+
+      function setCategory(cat){
+        activeCategory = cat;
+        if (cat === 'comparison') {
+          uploadArea.style.display = 'none';
+          comparisonArea.style.display = 'block';
+        } else {
+          uploadArea.style.display = 'block';
+          comparisonArea.style.display = 'none';
+        }
+        result.innerHTML = '';
+      }
+
+      categoryButtons.forEach(function(btn){
+        btn.addEventListener('click', function(){
+          setCategory(btn.getAttribute('data-category'));
+        });
+      });
+
+      // Drag & drop (basic visual only – real processing to backend later)
+      var fileInput = document.getElementById('file-input');
+      var uploadDiv = document.getElementById('upload-area');
+      ;['dragenter','dragover'].forEach(function(evt){
+        uploadDiv.addEventListener(evt, function(e){ e.preventDefault(); uploadDiv.style.background = '#eefdf6'; });
+      });
+      ;['dragleave','drop'].forEach(function(evt){
+        uploadDiv.addEventListener(evt, function(e){ e.preventDefault(); uploadDiv.style.background = ''; });
+      });
+      uploadDiv.addEventListener('drop', function(e){
+        var dt = e.dataTransfer; if (!dt) return; fileInput.files = dt.files;
+        handleFiles(dt.files);
+      });
+      fileInput.addEventListener('change', function(){ handleFiles(fileInput.files); });
+
+      function handleFiles(files){
+        if (!files || !files.length) return;
+        // Stubbed analysis output depending on category
+        if (activeCategory === 'single') {
+          result.innerHTML = renderFixedFormat('single');
+        } else if (activeCategory === 'government') {
+          result.innerHTML = renderFixedFormat('government');
+        }
+      }
+
+      document.getElementById('compare-btn').addEventListener('click', function(){
+        var a = document.getElementById('file-a').files[0];
+        var b = document.getElementById('file-b').files[0];
+        if (!a || !b) {
+          alert('Please select two documents to compare.');
+          return;
+        }
+        result.innerHTML = renderComparison();
+      });
+
+      function renderFixedFormat(type){
+        if (type === 'government') {
+          return (
+            '<h3>Summary</h3><ul><li>Policy introduces revised slabs.</li><li>Subsidy adjustments planned.</li></ul>' +
+            '<h3>Key Points</h3><ul><li>New filing deadline: 31 July.</li><li>Standard deduction revised.</li></ul>' +
+            '<h3>Impact on Daily Life</h3><ul><li>Net take-home may change marginally.</li><li>Fuel/telecom may see price adjustment.</li></ul>' +
+            '<h3>Action Items</h3><ul><li>Update declarations.</li><li>Keep bills organized.</li></ul>'
+          );
+        }
+        return (
+          '<h3>Summary</h3><ul><li>Coverage: Hospitalization with co-pay.</li><li>Waiting period applies.</li></ul>' +
+          '<h3>Key Points</h3><ul><li>Sum insured: 5L.</li><li>Network hospitals only.</li></ul>' +
+          '<h3>Red Flags</h3><ul><li>25% deductible.</li><li>Room rent sub-limits.</li></ul>' +
+          '<h3>Pros</h3><ul><li>Reasonable premium.</li></ul><h3>Cons</h3><ul><li>Limited maternity benefits.</li></ul>'
+        );
+      }
+
+      function renderComparison(){
+        return (
+          '<h3>Comparison Result</h3>' +
+          '<table style="width:100%;border-collapse:collapse;">' +
+          '<tr><th style="text-align:left;border-bottom:1px solid #e5e7eb;">Criteria</th><th style="text-align:left;border-bottom:1px solid #e5e7eb;">Document A</th><th style="text-align:left;border-bottom:1px solid #e5e7eb;">Document B</th></tr>' +
+          '<tr><td>Premium/Cost</td><td>Lower</td><td>Higher</td></tr>' +
+          '<tr><td>Coverage/Benefits</td><td>Moderate</td><td>Higher</td></tr>' +
+          '<tr><td>Red Flags</td><td>Few</td><td>More</td></tr>' +
+          '<tr><td>Recommendation</td><td colspan="2">Policy B is better overall for coverage; A if budget-constrained.</td></tr>' +
+          '</table>'
+        );
+      }
+    })();
+  </script>
+  <script src="translate.js"></script>
+
+</body>
+</html>
+
+

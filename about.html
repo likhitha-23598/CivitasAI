@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivitasAI - About Us</title>
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+  <header>
+    <div class="navbar">
+      <img src="logo.png" alt="CivitasAI Logo" class="logo">
+      <h1>CivitasAI</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="#">Login/Register</a>
+        <span style="margin-left:10px;">
+          <button data-set-lang="en" style="background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;padding:4px 8px;border-radius:6px;cursor:pointer;">EN</button>
+          <button data-set-lang="te" style="background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;padding:4px 8px;border-radius:6px;cursor:pointer;">TE</button>
+          <button data-set-lang="hi" style="background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;padding:4px 8px;border-radius:6px;cursor:pointer;">HI</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <section style="padding:3rem 5%; max-width: 900px; margin: 0 auto;">
+    <h2 style="color: var(--primary); font-size:2rem; margin-bottom: 1rem;">Our Mission</h2>
+    <p style="font-size:1.1rem; margin-bottom: 1rem;">CivitasAI empowers citizens to understand legal, financial, and policy documents without jargon. We turn complex PDFs into clear summaries with key points, red flags, and practical actions.</p>
+
+    <h3 style="color: var(--primary); margin-top:2rem;">What Makes Us Different</h3>
+    <ul style="margin-left:1rem; margin-top:0.5rem;">
+      <li>Fixed response formats for clarity</li>
+      <li>Comparison tool to choose better policies or contracts</li>
+      <li>Regional language support (English, Telugu, Hindi)</li>
+      <li>Trust built on real stories and transparency</li>
+    </ul>
+
+    <h3 style="color: var(--primary); margin-top:2rem;">How It Works</h3>
+    <ol style="margin-left:1rem; margin-top:0.5rem;">
+      <li>Upload your document</li>
+      <li>AI analyzes and returns a concise, structured summary</li>
+      <li>Review red flags, obligations, and next steps</li>
+      <li>Chat with the assistant for quick clarifications</li>
+    </ol>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 CivitasAI. All Rights Reserved.</p>
+  </footer>
+
+  <button class="chatbot-toggle" aria-label="Open chatbot">💬</button>
+  <div class="chatbot-container" id="chatbot">
+    <div class="chatbot-header">
+      <span>CivitasAI Assistant</span>
+      <button id="chatbot-close" style="background: transparent; color: #fff; border: none; font-size: 18px; cursor: pointer;">×</button>
+    </div>
+    <div class="chatbot-messages" id="chatbot-messages">
+      <div class="chatbot-message bot"><div class="bubble">Ask us how CivitasAI can help you.</div></div>
+    </div>
+    <div class="chatbot-input">
+      <input id="chatbot-input" type="text" placeholder="Type your question..." />
+      <button id="chatbot-send">Send</button>
+    </div>
+  </div>
+
+  <script src="chatbot.js"></script>
+  <script src="translate.js"></script>
+</body>
+</html>
+
+
